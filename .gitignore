@@ -1,0 +1,15 @@
+Референсы/
+var/
+*.sqlite*
+.env*
+!.env.example
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+
+*.xlsx

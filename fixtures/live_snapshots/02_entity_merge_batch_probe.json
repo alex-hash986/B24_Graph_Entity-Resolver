@@ -1,0 +1,296 @@
+{
+  "source": "live_rest",
+  "steps": {
+    "create_master": {
+      "request": {
+        "method": "crm.contact.add",
+        "params": {
+          "fields": {
+            "NAME": "PROBE_G1_MASTER",
+            "LAST_NAME": "[REDACTED]",
+            "PHONE": [
+              {
+                "VALUE": "[REDACTED]",
+                "VALUE_TYPE": "WORK"
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "result": 21,
+        "time": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 1.3972699642181396,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]",
+          "operating_reset_at": "[REDACTED]",
+          "operating": 0.38103699684143066
+        }
+      },
+      "http_status": 200,
+      "attempt_http_statuses": [
+        200
+      ]
+    },
+    "create_slave": {
+      "request": {
+        "method": "crm.contact.add",
+        "params": {
+          "fields": {
+            "NAME": "PROBE_G1_SLAVE",
+            "LAST_NAME": "[REDACTED]",
+            "EMAIL": [
+              {
+                "VALUE": "[REDACTED]",
+                "VALUE_TYPE": "WORK"
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "result": 23,
+        "time": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.6873440742492676,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]",
+          "operating_reset_at": "[REDACTED]",
+          "operating": 0.5170629024505615
+        }
+      },
+      "http_status": 200,
+      "attempt_http_statuses": [
+        200
+      ]
+    },
+    "add_slave_comment": {
+      "request": {
+        "method": "crm.timeline.comment.add",
+        "params": {
+          "fields": {
+            "ENTITY_ID": 23,
+            "ENTITY_TYPE": "contact",
+            "COMMENT": "PROBE_G1_TIMELINE"
+          }
+        }
+      },
+      "response": {
+        "result": 431,
+        "time": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.18002009391784668,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]",
+          "operating_reset_at": "[REDACTED]",
+          "operating": 0
+        }
+      },
+      "http_status": 200,
+      "attempt_http_statuses": [
+        200
+      ]
+    },
+    "merge": {
+      "request": {
+        "method": "crm.entity.mergeBatch",
+        "params": {
+          "params": {
+            "entityTypeId": 3,
+            "entityIds": [
+              21,
+              23
+            ]
+          }
+        }
+      },
+      "response": {
+        "result": {
+          "STATUS": "CONFLICT",
+          "ENTITY_IDS": [
+            23
+          ]
+        },
+        "time": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.7736570835113525,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]",
+          "operating_reset_at": "[REDACTED]",
+          "operating": 0
+        }
+      },
+      "http_status": 200,
+      "attempt_http_statuses": [
+        200
+      ]
+    },
+    "read_master": {
+      "request": {
+        "method": "crm.contact.get",
+        "params": {
+          "id": 21
+        }
+      },
+      "response": {
+        "result": {
+          "ID": "21",
+          "POST": null,
+          "COMMENTS": null,
+          "HONORIFIC": null,
+          "NAME": "PROBE_G1_MASTER",
+          "SECOND_NAME": null,
+          "LAST_NAME": "[REDACTED]",
+          "[REDACTED_KEY_8]": null,
+          "LEAD_ID": null,
+          "TYPE_ID": "[REDACTED]",
+          "[REDACTED_KEY_11]": "[REDACTED]",
+          "[REDACTED_KEY_12]": null,
+          "COMPANY_ID": null,
+          "[REDACTED_KEY_14]": "",
+          "[REDACTED_KEY_15]": "[REDACTED]",
+          "[REDACTED_KEY_16]": "[REDACTED]",
+          "[REDACTED_KEY_17]": "[REDACTED]",
+          "[REDACTED_KEY_18]": "[REDACTED]",
+          "[REDACTED_KEY_19]": "[REDACTED]",
+          "[REDACTED_KEY_20]": "[REDACTED]",
+          "ASSIGNED_BY_ID": "1",
+          "[REDACTED_KEY_22]": "[REDACTED]",
+          "[REDACTED_KEY_23]": "[REDACTED]",
+          "[REDACTED_KEY_24]": "[REDACTED]",
+          "[REDACTED_KEY_25]": null,
+          "[REDACTED_KEY_26]": null,
+          "[REDACTED_KEY_27]": null,
+          "[REDACTED_KEY_28]": null,
+          "ADDRESS_2": null,
+          "[REDACTED_KEY_30]": null,
+          "[REDACTED_KEY_31]": null,
+          "[REDACTED_KEY_32]": null,
+          "[REDACTED_KEY_33]": null,
+          "[REDACTED_KEY_34]": null,
+          "[REDACTED_KEY_35]": null,
+          "[REDACTED_KEY_36]": null,
+          "[REDACTED_KEY_37]": null,
+          "[REDACTED_KEY_38]": null,
+          "[REDACTED_KEY_39]": null,
+          "[REDACTED_KEY_40]": null,
+          "[REDACTED_KEY_41]": null,
+          "[REDACTED_KEY_42]": "[REDACTED]",
+          "[REDACTED_KEY_43]": "[REDACTED]",
+          "[REDACTED_KEY_44]": false,
+          "PHONE": [
+            {
+              "ID": "31",
+              "VALUE_TYPE": "WORK",
+              "VALUE": "[REDACTED]",
+              "TYPE_ID": "[REDACTED]"
+            }
+          ]
+        },
+        "time": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.2887148857116699,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]",
+          "operating_reset_at": "[REDACTED]",
+          "operating": 0
+        }
+      },
+      "http_status": 200,
+      "attempt_http_statuses": [
+        200
+      ]
+    },
+    "read_master_comments": {
+      "request": {
+        "method": "crm.timeline.comment.list",
+        "params": {
+          "filter": {
+            "ENTITY_ID": 21,
+            "ENTITY_TYPE": "contact"
+          }
+        }
+      },
+      "response": {
+        "result": [],
+        "total": 0,
+        "time": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.8092920780181885,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]",
+          "operating_reset_at": "[REDACTED]",
+          "operating": 0
+        }
+      },
+      "http_status": 200,
+      "attempt_http_statuses": [
+        200
+      ]
+    },
+    "delete_master": {
+      "request": {
+        "method": "crm.contact.delete",
+        "params": {
+          "id": 21
+        }
+      },
+      "response": {
+        "result": true,
+        "time": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 1.1182279586791992,
+          "processing": 1,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]",
+          "operating_reset_at": "[REDACTED]",
+          "operating": 0.7454409599304199
+        }
+      },
+      "http_status": 200,
+      "attempt_http_statuses": [
+        200
+      ]
+    },
+    "delete_slave": {
+      "request": {
+        "method": "crm.contact.delete",
+        "params": {
+          "id": 23
+        }
+      },
+      "response": {
+        "result": true,
+        "time": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.6585919857025146,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]",
+          "operating_reset_at": "[REDACTED]",
+          "operating": 1.131800889968872
+        }
+      },
+      "http_status": 200,
+      "attempt_http_statuses": [
+        200
+      ]
+    }
+  },
+  "cleanup_confirmed": true
+}

@@ -1,0 +1,94 @@
+{
+  "source": "live_rest",
+  "request": {
+    "method": "batch",
+    "params": {
+      "halt": 0,
+      "cmd": {
+        "presets": "crm.requisite.preset.list?order%5BID%5D=ASC&filter%5B%3EID%5D=0&start=-1&select%5B0%5D=ID&select%5B1%5D=NAME&select%5B2%5D=COUNTRY_ID",
+        "requisites": "crm.requisite.list?order%5BID%5D=ASC&filter%5B%3EID%5D=0&start=-1&select%5B0%5D=ID&select%5B1%5D=ENTITY_TYPE_ID&select%5B2%5D=ENTITY_ID&select%5B3%5D=PRESET_ID&select%5B4%5D=RQ_COMPANY_NAME&select%5B5%5D=RQ_INN&select%5B6%5D=RQ_KPP&select%5B7%5D=RQ_OGRN",
+        "bankdetails": "crm.requisite.bankdetail.list?order%5BID%5D=ASC&filter%5B%3EID%5D=0&start=-1&select%5B0%5D=ID&select%5B1%5D=ENTITY_ID&select%5B2%5D=RQ_BIK",
+        "addresses": "crm.address.list"
+      }
+    }
+  },
+  "response": {
+    "result": {
+      "result": {
+        "presets": [
+          {
+            "ID": "1",
+            "NAME": "[REDACTED]",
+            "COUNTRY_ID": "1"
+          },
+          {
+            "ID": "3",
+            "NAME": "[REDACTED]",
+            "COUNTRY_ID": "1"
+          },
+          {
+            "ID": "5",
+            "NAME": "[REDACTED]",
+            "COUNTRY_ID": "1"
+          }
+        ],
+        "requisites": [],
+        "bankdetails": [],
+        "addresses": []
+      },
+      "result_error": [],
+      "result_total": {
+        "addresses": "[REDACTED]"
+      },
+      "result_next": [],
+      "result_time": {
+        "presets": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.9575960636138916,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]"
+        },
+        "requisites": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.9693629741668701,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]"
+        },
+        "bankdetails": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.9794559478759766,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]"
+        },
+        "addresses": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.9827558994293213,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]"
+        }
+      }
+    },
+    "time": {
+      "start": "[REDACTED]",
+      "finish": "[REDACTED]",
+      "duration": 0.982780933380127,
+      "processing": 0,
+      "date_start": "[REDACTED]",
+      "date_finish": "[REDACTED]",
+      "operating_reset_at": "[REDACTED]",
+      "operating": 0.10618352890014648
+    }
+  },
+  "http_status": 200,
+  "attempt_http_statuses": [
+    200
+  ]
+}

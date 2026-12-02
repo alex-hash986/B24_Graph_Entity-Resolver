@@ -1,0 +1,50 @@
+{
+  "source": "live_rest",
+  "request": {
+    "method": "event.get",
+    "params": {}
+  },
+  "response": {
+    "error": "WRONG_AUTH_TYPE",
+    "error_description": "Current authorization type is denied for this method"
+  },
+  "http_status": 403,
+  "attempt_http_statuses": [
+    403
+  ],
+  "incoming_examples": {
+    "source": "documented_example",
+    "payloads": [
+      {
+        "event": "ONCRMCONTACTADD",
+        "event_handler_id": "1",
+        "data": {
+          "FIELDS": {
+            "ID": "1"
+          }
+        },
+        "ts": "1724695689",
+        "auth": {
+          "domain": "portal.example.invalid",
+          "member_id": "[REDACTED]",
+          "application_token": "[REDACTED]"
+        }
+      },
+      {
+        "event": "ONCRMDEALUPDATE",
+        "event_handler_id": "1",
+        "data": {
+          "FIELDS": {
+            "ID": "2"
+          }
+        },
+        "ts": "1724695689",
+        "auth": {
+          "domain": "portal.example.invalid",
+          "member_id": "[REDACTED]",
+          "application_token": "[REDACTED]"
+        }
+      }
+    ]
+  }
+}

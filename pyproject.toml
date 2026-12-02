@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b24-graph-entity-resolver"
+version = "1.0.1"
+description = "Deterministic CRM entity resolution for Bitrix24"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.0", "pyyaml>=6.0", "fastapi", "uvicorn", "httpx", "jinja2", "openpyxl"]
+
+[project.optional-dependencies]
+dev = ["httpx2", "pytest", "ruff", "mypy", "types-PyYAML", "types-openpyxl"]
+
+[project.scripts]
+b24-entity-resolver = "b24_graph_entity_resolver.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+b24_graph_entity_resolver = ["templates/*.html", "py.typed"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

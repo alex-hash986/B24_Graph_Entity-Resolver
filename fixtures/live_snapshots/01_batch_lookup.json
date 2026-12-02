@@ -1,0 +1,317 @@
+{
+  "source": "live_rest",
+  "request": {
+    "method": "batch",
+    "params": {
+      "halt": 0,
+      "cmd": {
+        "duplicate": "crm.duplicate.findbycomm?type=PHONE&values%5B0%5D=%5BREDACTED%5D",
+        "contacts": "crm.contact.list?order%5BID%5D=ASC&filter%5B%3EID%5D=0&start=-1&select%5B0%5D=ID&select%5B1%5D=NAME&select%5B2%5D=LAST_NAME&select%5B3%5D=PHONE&select%5B4%5D=EMAIL",
+        "companies": "crm.company.list?order%5BID%5D=ASC&filter%5B%3EID%5D=0&start=-1&select%5B0%5D=ID&select%5B1%5D=TITLE",
+        "deals": "crm.deal.list?order%5BID%5D=ASC&filter%5B%3EID%5D=0&start=-1&select%5B0%5D=ID&select%5B1%5D=TITLE&select%5B2%5D=CONTACT_ID&select%5B3%5D=COMPANY_ID"
+      }
+    }
+  },
+  "response": {
+    "result": {
+      "result": {
+        "duplicate": [],
+        "contacts": [
+          {
+            "ID": "1",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": "[REDACTED]"
+          },
+          {
+            "ID": "1002",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": null
+          },
+          {
+            "ID": "1003",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": null,
+            "PHONE": [
+              {
+                "ID": "1",
+                "VALUE_TYPE": "WORK",
+                "VALUE": "[REDACTED]",
+                "TYPE_ID": "[REDACTED]"
+              }
+            ]
+          },
+          {
+            "ID": "1004",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": null,
+            "PHONE": [
+              {
+                "ID": "3",
+                "VALUE_TYPE": "WORK",
+                "VALUE": "[REDACTED]",
+                "TYPE_ID": "[REDACTED]"
+              }
+            ]
+          },
+          {
+            "ID": "1005",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": null,
+            "PHONE": [
+              {
+                "ID": "7",
+                "VALUE_TYPE": "WORK",
+                "VALUE": "[REDACTED]",
+                "TYPE_ID": "[REDACTED]"
+              }
+            ]
+          },
+          {
+            "ID": "1006",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": null
+          },
+          {
+            "ID": "1007",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": "[REDACTED]",
+            "PHONE": [
+              {
+                "ID": "17",
+                "VALUE_TYPE": "WORK",
+                "VALUE": "[REDACTED]",
+                "TYPE_ID": "[REDACTED]"
+              }
+            ]
+          },
+          {
+            "ID": "1008",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": "[REDACTED]",
+            "PHONE": [
+              {
+                "ID": "19",
+                "VALUE_TYPE": "WORK",
+                "VALUE": "[REDACTED]",
+                "TYPE_ID": "[REDACTED]"
+              }
+            ]
+          },
+          {
+            "ID": "1009",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": "[REDACTED]",
+            "PHONE": [
+              {
+                "ID": "21",
+                "VALUE_TYPE": "WORK",
+                "VALUE": "[REDACTED]",
+                "TYPE_ID": "[REDACTED]"
+              }
+            ]
+          },
+          {
+            "ID": "1010",
+            "NAME": "[REDACTED]",
+            "LAST_NAME": null
+          }
+        ],
+        "companies": [
+          {
+            "ID": "2001",
+            "TITLE": "[REDACTED]"
+          }
+        ],
+        "deals": [
+          {
+            "ID": "3001",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3002",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3003",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3004",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1",
+            "COMPANY_ID": "2001"
+          },
+          {
+            "ID": "3005",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3006",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1002",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3007",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1003",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3008",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1004",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3009",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1007",
+            "COMPANY_ID": "2001"
+          },
+          {
+            "ID": "3010",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1005",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3011",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1006",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3012",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1008",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3013",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1009",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3014",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "1010",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3015",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3016",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": "0",
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3017",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3018",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3019",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3020",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3021",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          },
+          {
+            "ID": "3022",
+            "TITLE": "[REDACTED]",
+            "CONTACT_ID": null,
+            "COMPANY_ID": null
+          }
+        ]
+      },
+      "result_error": [],
+      "result_total": {
+        "contacts": "[REDACTED]",
+        "companies": "[REDACTED]",
+        "deals": "[REDACTED]"
+      },
+      "result_next": [],
+      "result_time": {
+        "duplicate": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.6659080982208252,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]"
+        },
+        "contacts": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.7583949565887451,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]"
+        },
+        "companies": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.7743160724639893,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]"
+        },
+        "deals": {
+          "start": "[REDACTED]",
+          "finish": "[REDACTED]",
+          "duration": 0.8254609107971191,
+          "processing": 0,
+          "date_start": "[REDACTED]",
+          "date_finish": "[REDACTED]"
+        }
+      }
+    },
+    "time": {
+      "start": "[REDACTED]",
+      "finish": "[REDACTED]",
+      "duration": 0.8255040645599365,
+      "processing": 0,
+      "date_start": "[REDACTED]",
+      "date_finish": "[REDACTED]",
+      "operating_reset_at": "[REDACTED]",
+      "operating": 0.10618352890014648
+    }
+  },
+  "http_status": 200,
+  "attempt_http_statuses": [
+    200
+  ]
+}

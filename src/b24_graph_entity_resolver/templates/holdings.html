@@ -1,0 +1,45 @@
+<section id="holdings">
+<h2>Граф B2B-холдингов (G2)</h2>
+<button type="button" hx-get="/ui/holdings" hx-target="#holdings" hx-swap="outerHTML">Обновить граф</button>
+{% for group in holdings %}
+<article>
+<h3>Головная компания №{{ group.head_company_id }}</h3>
+<p>LTV {{ group.total_ltv_rub }} ₽ · Активные сделки {{ group.active_deals_count }} · Дебиторка {{ group.open_receivables_rub }} ₽</p>
+<ul>
+{% for company in group.companies %}
+<li>{{ company.name }} №{{ company.company_id }} · {{ {"HEAD": "Головная компания", "BRANCH": "Филиал", "MEMBER": "Участник"}[company.role] }}</li>
+{% endfor %}
+</ul>
+{% for quote in group.head_evidence %}
+<blockquote><mark>{{ quote.left_quote }}</mark> <small>{{ quote.left_field }}</small></blockquote>
+{% endfor %}
+{% if group.contacts %}
+<h4>Контакты</h4>
+<ul>
+{% for contact in group.contacts %}
+<li>{{ contact.name }} №{{ contact.contact_id }} · Компании {{ contact.company_ids | join(", ") }}
+{% for role, quotes in contact.roles.items() %}
+<p>{{ {"DECISION_MAKER": "ЛПР", "BUYER": "Закупщик", "ACCOUNTANT": "Главбух"}[role] }} ({{ role }})</p>
+{% for quote in quotes %}<blockquote><mark>{{ quote.left_quote }}</mark> <small>{{ quote.left_field }}</small></blockquote>{% endfor %}
+{% else %}<p>Роль не определена</p>{% endfor %}
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+<h4>Связи и источники</h4>
+<ul>
+{% for edge in group.edges %}
+<li>№{{ edge.source_company_id }} → №{{ edge.target_company_id }} · {{ edge.relation }}
+<blockquote>
+<mark>{{ edge.evidence.left_quote }}</mark> <small>{{ edge.evidence.left_field }}</small><br>
+<mark>{{ edge.evidence.right_quote }}</mark> <small>{{ edge.evidence.right_field }}</small>
+{% if edge.context %}<br><mark>{{ edge.context.left_quote }}</mark> <small>{{ edge.context.left_field }}</small>{% endif %}
+</blockquote>
+</li>
+{% endfor %}
+</ul>
+</article>
+{% else %}
+<p>Сохранённых графов пока нет.</p>
+{% endfor %}
+</section>

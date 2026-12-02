@@ -1,0 +1,52 @@
+<main id="review-panel" hx-target="#review-panel" hx-swap="outerHTML">
+<h2>Пакетный аудит G3</h2>
+<form action="/ui/hygiene" method="post" hx-post="/ui/hygiene">
+<button>Запустить аудит без изменений CRM</button>
+</form>
+{% if hygiene %}
+<article>
+<strong>{{ hygiene.status }}</strong> <small>{{ hygiene.created_at }} · {{ hygiene.batch_run_id }}</small>
+{% if hygiene.before is defined %}
+<p>Сущностей {{ hygiene.before.total_entities }} · Кластеров {{ hygiene.clusters }} · Дублей {{ hygiene.before.duplicate_slaves }}</p>
+<p>Индекс чистоты {{ hygiene.before.hygiene_index_pct }}% → {{ hygiene.after.hygiene_index_pct }}%{% if hygiene.dry_run %} (прогноз){% endif %}</p>
+{% endif %}
+<p>Слияний {{ hygiene.merged }} · Конфликтов {{ hygiene.conflicts }} · На ручной проверке {{ hygiene.manual_review }}</p>
+{% if hygiene.report_out is defined %}<a href="/ui/hygiene/report">Скачать Excel-отчёт</a>{% endif %}
+</article>
+{% else %}<p>Аудит ещё не запускался.</p>{% endif %}
+<h2>На ручной проверке</h2>
+{% for c in cases %}
+<article>
+<strong>{{ c.left.entity_type }} #{{ c.left.entity_id }} → {{ c.right.entity_type }} #{{ c.right.entity_id }}</strong>
+<small>Оценка {{ c.confidence }} · ревизия {{ c.revision }}</small>
+{% if c.reasons %}<p>{{ c.reasons | join(", ") }}</p>{% endif %}
+{% if c.evidence %}
+<ul>{% for q in c.evidence %}
+<li>{{ q.source_field | default(q.left_field) }} <mark>{{ q.source_quote | default(q.left_quote) }}</mark>
+ ↔ {{ q.target_field | default(q.right_field) }} <mark>{{ q.target_quote | default(q.right_quote) }}</mark></li>
+{% endfor %}</ul>
+{% endif %}
+{% for action, label in [('approve','Подтвердить слияние'),('reject','Отклонить')] %}
+{% set endpoint = '/api/v1/merges/' ~ c.edge_id ~ '/' ~ action %}
+<form action="{{ endpoint }}" method="post" hx-post="{{ endpoint }}">
+<input type="hidden" name="revision" value="{{ c.revision }}">
+<button>{{ label }}</button>
+</form>
+{% endfor %}
+</article>
+{% else %}<p>Нет кандидатов.</p>{% endfor %}
+<h2>Журнал слияний</h2>
+{% for entry in journal %}
+<article>
+<code>{{ entry.merge_id }}</code> <strong>{{ entry.status }}</strong>
+<small>{{ entry.created_at }}</small>
+{% if entry.restored_b24_id %}<p>Исходный ID {{ entry.old_slave_id }} → восстановленный ID {{ entry.restored_b24_id }}</p>{% endif %}
+{% if entry.status in ('MERGED', 'ROLLBACK_UNKNOWN', 'COMPENSATING') %}
+{% set endpoint = '/api/v1/merges/' ~ entry.merge_id ~ '/rollback' %}
+<form action="{{ endpoint }}" method="post" hx-post="{{ endpoint }}"><input type="hidden" name="revision" value="{{ entry.revision }}"><button>Откатить</button></form>
+{% endif %}
+</article>
+{% else %}<p>Журнал пуст.</p>{% endfor %}
+</main>
+
+

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B24 Graph Entity Resolver 1.0.0</title>
+<style>
+:root { color-scheme: light; --ink:#102533; --muted:#415767; --accent:#006753; --line:#c9d9d5; --paper:#f4f8f6; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+main { max-width:1080px; margin:auto; padding:clamp(20px,5vw,64px); }
+header { padding:clamp(24px,5vw,52px); border-radius:22px; background:#113b37; color:#fff; }
+h1,h2,h3,p { margin:0; }
+h1 { max-width:18ch; font-size:clamp(2rem,5.5vw,4.5rem); line-height:1.04; letter-spacing:-.045em; overflow-wrap:anywhere; }
+header p { margin-top:1rem; max-width:62ch; color:#d0e8e1; }
+section { margin-top:2.6rem; }
+h2 { margin-bottom:1rem; font-size:clamp(1.35rem,3vw,2rem); line-height:1.2; }
+h3 { font-size:1rem; }
+.grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr)); }
+.card { border:1px solid var(--line); border-radius:14px; background:#fff; padding:1.15rem; }
+.card p { margin-top:.4rem; color:var(--muted); }
+ol { list-style:none; padding:0; margin:0; }
+.flow { display:grid; gap:1rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.flow li { position:relative; overflow-wrap:anywhere; }
+.flow li:not(:last-child)::after { content:"→"; position:absolute; right:-.95rem; top:1rem; color:var(--accent); font-weight:bold; }
+form { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+label { display:grid; align-content:end; gap:.3rem; font-weight:600; }
+input { width:100%; padding:.55rem .65rem; border:1px solid #738d87; border-radius:7px; font:inherit; background:white; color:var(--ink); }
+input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.results { margin-top:1rem; }
+.metric output, .metric strong { display:block; color:var(--accent); font-size:1.6rem; font-weight:750; line-height:1.25; overflow-wrap:anywhere; }
+.metric small { display:block; margin-top:.25rem; color:var(--muted); }
+details { margin-top:1rem; color:var(--muted); }
+summary { cursor:pointer; color:var(--accent); font-weight:650; }
+details p, .note { margin-top:.65rem; color:var(--muted); }
+@media (max-width:670px) { .flow { grid-template-columns:1fr; } .flow li:not(:last-child)::after { content:"↓"; right:1rem; top:auto; bottom:-1.05rem; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>B24 Graph Entity Resolver</h1>
+  <p>Версия 1.0.0 · Управление дублями, связями компаний и пакетной очисткой в Битрикс24.</p>
+</header>
+<section>
+<h2>От входящего события до аудита CRM</h2>
+<p class="note">Ядро <code>ai-entity-graph-core</code> хранит общие модели и журнал, нормализует данные и проверяет основания решений.</p>
+<ol class="flow results">
+  <li class="card"><h3>G1 · Дубли</h3><p>Находит совпадения и направляет спорные пары оператору.</p></li>
+  <li class="card"><h3>G2 · Холдинги</h3><p>Связывает юридические лица и агрегирует показатели сделок.</p></li>
+  <li class="card"><h3>G3 · Санитар CRM</h3><p>Готовит пакетный план, Excel-аудит и прогноз экономии.</p></li>
+</ol>
+</section>
+<section>
+<h2>Контроль до слияния и после него</h2>
+<ol class="flow">
+  <li class="card"><h3>EvidenceQuoteGuard</h3><p>Сверяет цитаты с исходными полями карточек.</p></li>
+  <li class="card"><h3>MergeSafetyGuard</h3><p>Повторяет расчёт и проверяет конфликты. Спорная пара получает MANUAL_REVIEW.</p></li>
+  <li class="card"><h3><code>merge_undo_journal</code></h3><p>Хранит снимки до вызова REST. По журналу восстанавливаются карточка и привязки сделок.</p></li>
+</ol>
+<p class="note">Проверка токена, ключи идемпотентности и окна подавления ограничивают повторную обработку событий.</p>
+</section>
+<section>
+<h2>Калькулятор ROI</h2>
+<form id="roi">
+  <label>Карточки в CRM<input id="cards" type="number" min="0" max="1e9" step="1" required value="12000"></label>
+  <label>Дубли, %<input id="duplicates" type="number" min="0" max="100" step="any" required value="8"></label>
+  <label>Менеджеры<input id="managers" type="number" min="0" max="1000000" step="1" required value="12"></label>
+  <label>Ставка менеджера, ₽/ч<input id="rate" type="number" min="0" max="10000000" step="any" required value="850"></label>
+  <label>Лицензия за место, ₽/мес<input id="license" type="number" min="0" max="10000000" step="any" required value="1200"></label>
+  <label>Внедрение, ₽<input id="setup" type="number" min="0" max="1e11" step="any" required value="90000"></label>
+  <label>Минуты на дубль<input id="minutes" type="number" min="0" max="10080" step="any" required value="18"></label>
+</form>
+<div class="grid results" aria-live="polite" aria-atomic="true">
+  <div class="card metric"><h3>Высвобождение</h3><output id="hours" form="roi">—</output></div>
+  <div class="card metric"><h3>Годовая экономия труда</h3><output id="annual" form="roi">—</output></div>
+  <div class="card metric"><h3>Потенциал по лицензиям</h3><output id="seats" form="roi">—</output><small id="seatCount"></small></div>
+  <div class="card metric"><h3>Окупаемость внедрения</h3><output id="payback" form="roi">—</output></div>
+</div>
+<details id="formula">
+  <summary>Как считается прогноз</summary>
+  <p>Карточки × доля дублей × минуты на дубль дают объём времени на исходной базе. Он усредняется по 12 месяцам и ограничивается фондом команды из расчёта 160 часов в месяц на менеджера. Годовой эффект — часы × ставка × 12. Модель предполагает экономию указанного времени по всем расчётным дублям.</p>
+  <p>Эквивалент лицензий округляется вниз до целого места. Сумма станет доступна при сокращении оплачиваемых мест и поместной тарификации. Окупаемость равна стоимости внедрения, делённой на месячный эквивалент экономии труда. Лицензии показаны отдельно, эксплуатационные расходы и повторное накопление дублей в расчёт не входят. Для исходного объёма горизонт модели — 12 месяцев.</p>
+</details>
+</section>
+<section>
+<h2>Результаты QA и облачной проверки</h2>
+<div class="grid">
+  <div class="card metric"><h3>Precision</h3><strong>100%</strong><small>6 из 6 положительных прогнозов</small></div>
+  <div class="card metric"><h3>Recall</h3><strong>100%</strong><small>6 из 6 эталонных дублей</small></div>
+  <div class="card metric"><h3>False Auto-Merge Rate</h3><strong>0%</strong><small>0 из 6 эталонных отрицательных пар</small></div>
+</div>
+<p class="note">Метрики получены на 12 синтетических парах. Облачный Этап 02 подтвердил CONFLICT и удаление тестовых контактов.</p>
+<p class="note" id="stage07">Облачный Этап 07 подтвердил SUCCESS и CONFLICT → MANUAL_REVIEW. Компенсация вернула привязки сделки на новый контакт. G2 рассчитал LTV 150 000 ₽ и опубликовал одну сводку за два запуска. G3 сформировал Excel без слияний. После очистки REST вернул ноль тестовых записей. Поля компании UF_CRM_GROUP_* требуют настройки на портале внедрения.</p>
+</section>
+</main>
+<script>
+"use strict";
+const form = document.getElementById("roi");
+const fields = ["cards", "duplicates", "managers", "rate", "license", "setup", "minutes"];
+const results = ["hours", "annual", "seats", "payback"];
+const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
+const money = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 2 });
+function render(values, seatLabel = "") {
+  results.forEach((id, i) => { document.getElementById(id).value = values[i]; });
+  document.getElementById("seatCount").textContent = seatLabel;
+}
+function calculate() {
+  if (!form.checkValidity()) {
+    render(["—", "—", "—", "Проверьте ввод"]);
+    return;
+  }
+  const [cards, duplicates, managers, rate, license, setup, minutes] =
+    fields.map(id => document.getElementById(id).valueAsNumber);
+  const hours = Math.min(cards * duplicates / 100 * minutes / 60 / 12, managers * 160);
+  const monthlyLabor = hours * rate;
+  const seats = Math.floor(hours / 160);
+  const payback = setup === 0 ? "0 мес." :
+    monthlyLabor === 0 ? "Нет экономии" : setup / monthlyLabor > 12 ?
+    "За пределами 12 мес." : number.format(setup / monthlyLabor) + " мес.";
+  render([number.format(hours) + " ч/мес", money.format(monthlyLabor * 12),
+    money.format(seats * license * 12) + "/год", payback], number.format(seats) + " мест");
+}
+form.addEventListener("input", calculate);
+form.addEventListener("submit", event => event.preventDefault());
+calculate();
+</script>
+</body>
+</html>

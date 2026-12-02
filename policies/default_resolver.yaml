@@ -1,0 +1,11 @@
+auto_merge_threshold: 0.90
+manual_review_threshold: 0.45
+weights:
+  phone: 0.50
+  email: 0.45
+  messenger: 0.35
+  full_name: 0.10
+  company_name: 0.15
+  inn: 0.65
+block_auto_merge_on_inn_conflict: true
+block_auto_merge_on_responsible_conflict: true
